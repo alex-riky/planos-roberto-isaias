@@ -1,0 +1,47 @@
+{
+  "titulo": "Planos Roberto Isaías",
+  "subtitulo": "Casa de 10 × 10 m en dos plantas",
+  "revision": "Versión actual",
+  "nota": "Instalaciones en esquema. Estructura y cálculos deben validarse antes de construir.",
+  "repositorio": "https://github.com/alex-riky/planos-roberto-isaias",
+  "modelos": [
+    {
+      "id": "planta-baja",
+      "titulo": "Planta baja",
+      "archivo": "web/modelos/planta-baja.glb",
+      "portada": "web/modelos/planta-baja.webp"
+    },
+    {
+      "id": "dos-plantas",
+      "titulo": "Dos plantas, sin techo",
+      "archivo": "web/modelos/dos-plantas.glb",
+      "portada": "web/modelos/dos-plantas.webp"
+    },
+    {
+      "id": "completo",
+      "titulo": "Casa completa",
+      "archivo": "web/modelos/completo.glb",
+      "portada": "web/modelos/completo.webp"
+    },
+    {
+      "id": "instalaciones",
+      "titulo": "Instalación eléctrica",
+      "archivo": "web/modelos/instalaciones.glb",
+      "portada": "web/modelos/instalaciones.webp"
+    }
+  ],
+  "planos": [
+    {
+      "titulo": "Planos arquitectónicos finales",
+      "archivo": "Planos_arquitectonicos/Casa_10x10_Planos_finales.pdf",
+      "detalle": "24 páginas · PDF 0.2 MB"
+    },
+    {
+      "titulo": "Instalaciones (esquema)",
+      "archivo": "Planos_instalaciones/Casa_10x10_Instalaciones_esquematicas.pdf",
+      "detalle": "Electricidad, agua, sanitario y pluvial · 10 páginas · PDF 81 KB"
+    }
+  ],
+  "fotos": [],
+  "video": null
+}

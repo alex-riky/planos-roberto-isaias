@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1ea">
+<title>Planos Roberto Isaías · Visor</title>
+<link rel="icon" href="web/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/sitio.css?v=1">
+<script type="module" src="web/model-viewer.min.js"></script>
+<script type="module" src="web/sitio.js?v=1"></script>
+</head>
+<body>
+<header class="cabecera">
+  <div class="marca">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 36 13v15L20 37 4 28V13Z M4 13l16 9 16-9 M20 22v15"/></svg>
+    <div><h1 id="titulo">Planos</h1><p id="subtitulo"></p></div>
+  </div>
+  <span class="revision" id="revision"></span>
+</header>
+
+<nav class="pestanas" role="tablist" aria-label="Secciones">
+  <button role="tab" id="tab-modelo" aria-controls="sec-modelo" aria-selected="true"><span aria-hidden="true">🧊</span> Modelo 3D</button>
+  <button role="tab" id="tab-planos" aria-controls="sec-planos" aria-selected="false"><span aria-hidden="true">📄</span> Planos</button>
+  <button role="tab" id="tab-fotos" aria-controls="sec-fotos" aria-selected="false"><span aria-hidden="true">🖼️</span> Fotos</button>
+  <button role="tab" id="tab-video" aria-controls="sec-video" aria-selected="false" hidden><span aria-hidden="true">▶️</span> Video</button>
+</nav>
+
+<main>
+  <section id="sec-modelo" role="tabpanel" aria-labelledby="tab-modelo">
+    <div class="etapas" id="etapas" role="group" aria-label="Elige qué ver"></div>
+    <div class="visor">
+      <model-viewer id="visor" camera-controls touch-action="pan-y" shadow-intensity="0.8" environment-image="neutral"
+        exposure="1.05" camera-orbit="-35deg 60deg auto" interaction-prompt="auto" auto-rotate-delay="0"
+        rotation-per-second="14deg" alt="Modelo 3D. Arrastra para girar, rueda o dos dedos para acercar."></model-viewer>
+      <div class="cargando" id="cargando"><span></span>Cargando modelo… <b id="porcentaje">0%</b></div>
+      <div class="controles">
+        <button id="b-girar" aria-pressed="false">⟳ Girar solo</button>
+        <button data-vista="-35deg 60deg auto">Perspectiva</button>
+        <button data-vista="0deg 85deg auto">Frente</button>
+        <button data-vista="0deg 0deg auto">Desde arriba</button>
+        <button id="b-completa">⛶ Pantalla completa</button>
+      </div>
+    </div>
+    <p class="ayuda"><b>Cómo usarlo:</b> arrastra con el dedo o el mouse para girar · dos dedos o la rueda para acercar · <a id="descargar" download>descargar este modelo (GLB)</a></p>
+  </section>
+
+  <section id="sec-planos" role="tabpanel" aria-labelledby="tab-planos" hidden>
+    <div class="tarjetas" id="lista-planos"></div>
+  </section>
+
+  <section id="sec-fotos" role="tabpanel" aria-labelledby="tab-fotos" hidden>
+    <div class="galeria" id="galeria"></div>
+  </section>
+
+  <section id="sec-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+    <video id="video" controls preload="metadata" playsinline></video>
+  </section>
+</main>
+
+<dialog id="foto-grande" aria-label="Foto ampliada">
+  <button class="cerrar" id="f-cerrar" aria-label="Cerrar">✕</button>
+  <button class="flecha izq" id="f-ant" aria-label="Foto anterior">‹</button>
+  <figure><img id="f-img" alt=""><figcaption id="f-txt"></figcaption></figure>
+  <button class="flecha der" id="f-sig" aria-label="Foto siguiente">›</button>
+</dialog>
+
+<footer class="pie"><span id="nota"></span><a id="repo" target="_blank" rel="noopener">Archivos en GitHub ↗</a></footer>
+<noscript><p class="pie">Activa JavaScript para ver el modelo 3D.</p></noscript>
+</body>
+</html>

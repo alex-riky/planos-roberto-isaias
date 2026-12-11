@@ -1,9 +1,11 @@
 {
   "titulo": "Planos Roberto Isaías",
-  "subtitulo": "Casa de 10 × 10 m en dos plantas",
-  "revision": "Versión actual",
   "nota": "Instalaciones en esquema. Estructura y cálculos deben validarse antes de construir.",
   "repositorio": "https://github.com/alex-riky/planos-roberto-isaias",
+  "id": "principal",
+  "etiqueta": "",
+  "subtitulo": "Casa de 10 × 10 m en dos plantas",
+  "revision": "Versión actual",
   "modelos": [
     {
       "id": "planta-baja",
@@ -44,5 +46,6 @@
   ],
   "fotos": [],
   "video": null,
-  "aviso_modelo": null
+  "pendiente": null,
+  "nota_pendiente": null
 }

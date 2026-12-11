@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f4f1ea">
 <title>Planos Roberto Isaías · Visor</title>
 <link rel="icon" href="web/icono.svg" type="image/svg+xml">
-<link rel="stylesheet" href="web/sitio.css?v=1">
+<link rel="stylesheet" href="web/sitio.css?v=2">
 <script type="module" src="web/model-viewer.min.js"></script>
-<script type="module" src="web/sitio.js?v=1"></script>
+<script type="module" src="web/sitio.js?v=2"></script>
 </head>
 <body>
 <header class="cabecera">
@@ -18,6 +18,8 @@
   </div>
   <span class="revision" id="revision"></span>
 </header>
+
+<div class="versiones" id="versiones" role="group" aria-label="Elige la carpeta o versión" hidden></div>
 
 <nav class="pestanas" role="tablist" aria-label="Secciones">
   <button role="tab" id="tab-modelo" aria-controls="sec-modelo" aria-selected="true"><span aria-hidden="true">🧊</span> Modelo 3D</button>
@@ -29,6 +31,7 @@
 <main>
   <section id="sec-modelo" role="tabpanel" aria-labelledby="tab-modelo">
     <div class="etapas" id="etapas" role="group" aria-label="Elige qué ver"></div>
+    <div id="sin-modelo"></div>
     <div class="visor">
       <model-viewer id="visor" camera-controls touch-action="pan-y" shadow-intensity="0.8" environment-image="neutral"
         exposure="1.05" camera-orbit="-35deg 60deg auto" interaction-prompt="auto" auto-rotate-delay="0"

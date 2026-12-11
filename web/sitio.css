@@ -59,3 +59,7 @@ dialog figcaption{color:#fff;margin-top:8px}
 .pie a{color:var(--acento)}
 @media (max-width:600px){.revision{display:none}.etapa img{width:52px;height:38px}.tarjeta{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.cargando span{animation:none}}
+.grupo{font-size:1.05rem;margin:14px 2px 0;color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
+.grupo:first-child{margin-top:0}
+.tarjeta.pendiente{background:#fbf7ee;border-style:dashed}
+.aviso{margin:0 0 12px;padding:10px 14px;border:1px dashed var(--linea);border-radius:var(--radio);background:#fbf7ee;color:var(--suave);font-size:.92rem}

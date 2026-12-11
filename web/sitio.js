@@ -34,12 +34,24 @@ function abrirFoto(i) {
 }
 
 function tarjeta(p) {
+  if (p.grupo) {
+    const h = document.createElement('h2');
+    h.className = 'grupo';
+    h.textContent = p.grupo;
+    return h;
+  }
   const a = document.createElement('article');
   a.className = 'tarjeta';
   a.innerHTML = '<span class="icono" aria-hidden="true">📄</span><div><h3></h3><p></p></div><div class="acciones"><a class="principal" target="_blank" rel="noopener">Abrir</a><a download>Descargar</a></div>';
   a.querySelector('h3').textContent = p.titulo;
   a.querySelector('p').textContent = p.detalle;
   a.querySelectorAll('a').forEach((l) => (l.href = p.archivo));
+  if (p.pendiente) {
+    a.classList.add('pendiente');
+    a.querySelector('.icono').textContent = '⏳';
+    a.querySelector('.principal').textContent = 'Ver nota';
+    a.querySelector('[download]').remove();
+  }
   return a;
 }
 
@@ -63,6 +75,12 @@ async function iniciar() {
     $('#etapas').append(b);
   }
   datos.planos.forEach((p) => $('#lista-planos').append(tarjeta(p)));
+  if (datos.aviso_modelo) {
+    const n = document.createElement('p');
+    n.className = 'aviso';
+    n.textContent = datos.aviso_modelo;
+    $('#etapas').after(n);
+  }
 
   if (datos.fotos.length) {
     datos.fotos.forEach((f, i) => {

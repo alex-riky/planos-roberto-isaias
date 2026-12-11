@@ -1,5 +1,11 @@
 :root{--fondo:#f4f1ea;--tinta:#1f2a2e;--suave:#5d676b;--linea:#ddd6c8;--acento:#1f6f6b;--blanco:#fff;--radio:14px}
 [hidden]{display:none!important}
+.recorrido{margin:0 0 12px;padding:10px;border:1px solid var(--linea);border-radius:12px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#pasos-interior{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.recorrido button,.recorrido select{font:inherit;min-height:42px;border:1px solid #80715f;border-radius:8px;background:#fff;color:#322b22;padding:7px 10px;max-width:100%}
+.recorrido button[aria-pressed=true]{background:#4d4136;color:#fff}
+.recorrido button:disabled{opacity:.55}
+#guia-interior{margin:0;font-size:.9rem;flex-basis:100%}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,a{font:inherit;color:inherit}

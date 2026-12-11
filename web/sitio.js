@@ -4,6 +4,84 @@
 const $ = (s) => document.querySelector(s);
 const visor = $('#visor');
 let fotos = [], fotoActual = 0;
+const plantaBaja = [
+  ['Entrada principal', 5.20, 8.50, 1.58, 0, 90],
+  ['Sala y comedor', 6.65, 6.85, 1.58, 32, 86],
+  ['Cocina', 7.20, 3.15, 1.58, -25, 88],
+  ['Pie de las gradas', 5.75, 3.48, 1.63, 0, 79],
+];
+const segundaPlanta = [
+  ['Llegada al segundo nivel', 4.25, 3.45, 4.38, 165, 87],
+  ['Pasillo y doble altura', 5.43, 5.45, 4.38, -87, 103],
+  ['Pasillo hacia el balcón', 5.30, 7.25, 4.38, 177, 90],
+  ['Inicio de las gradas a servicio', 5.75, 2.76, 4.38, 0, 79],
+];
+const servicio = [
+  ['Subida al tercer nivel', 5.75, 1.55, 4.86, 0, 79],
+  ['Llegada de las gradas', 4.26, 3.22, 7.03, -55, 94],
+  ['Reserva de agua y acceso a mantenimiento', 4.90, 3.55, 7.02, -41, 112],
+];
+const rutas = {
+  'planta-baja': plantaBaja,
+  'segundo-nivel': segundaPlanta,
+  'dos-plantas': [...plantaBaja, ...segundaPlanta],
+  'nivel-servicio': servicio,
+  completo: [...plantaBaja, ...segundaPlanta, ...servicio],
+};
+const punto = $('#punto-interior');
+let ruta = [];
+let interior = false;
+
+function irAParada(indice) {
+  if (!interior || !ruta[indice]) return;
+  const [, x, y, z, theta, phi] = ruta[indice];
+  const radio = .32;
+  const t = theta * Math.PI / 180;
+  const p = phi * Math.PI / 180;
+  const objetivo = [
+    x - radio * Math.sin(p) * Math.sin(t),
+    z - radio * Math.cos(p),
+    y - 10 - radio * Math.sin(p) * Math.cos(t),
+  ];
+  punto.selectedIndex = indice;
+  $('#paso-anterior').disabled = indice === 0;
+  $('#paso-siguiente').disabled = indice === ruta.length - 1;
+  visor.cameraTarget = objetivo.map(coordenada => `${coordenada.toFixed(4)}m`).join(' ');
+  visor.cameraOrbit = `${theta}deg ${phi}deg ${radio}m`;
+  visor.jumpCameraToGoal?.();
+}
+
+function cambiarModo(activo) {
+  interior = activo;
+  $('#modo-interior').setAttribute('aria-pressed', String(activo));
+  $('#modo-interior').textContent = activo ? 'Volver a vista general' : 'Recorrer por dentro';
+  $('#pasos-interior').hidden = !activo;
+  $('#guia-interior').hidden = !activo;
+  visor.autoRotate = false;
+  $('#b-girar').setAttribute('aria-pressed', 'false');
+  $('#b-girar').hidden = activo;
+  visor.toggleAttribute('disable-pan', activo);
+  visor.toggleAttribute('disable-zoom', activo);
+  if (activo) {
+    visor.setAttribute('min-camera-orbit', 'auto 10deg 0.32m');
+    visor.setAttribute('max-camera-orbit', 'auto 170deg 0.32m');
+    visor.setAttribute('max-field-of-view', '75deg');
+    visor.fieldOfView = '70deg';
+    irAParada(0);
+  } else {
+    visor.removeAttribute('min-camera-orbit');
+    visor.removeAttribute('max-camera-orbit');
+    visor.removeAttribute('max-field-of-view');
+    visor.cameraTarget = 'auto auto auto';
+    visor.cameraOrbit = '-35deg 60deg auto';
+    visor.fieldOfView = 'auto';
+  }
+}
+
+$('#modo-interior').onclick = () => cambiarModo(!interior);
+$('#paso-anterior').onclick = () => irAParada(punto.selectedIndex - 1);
+$('#paso-siguiente').onclick = () => irAParada(punto.selectedIndex + 1);
+punto.onchange = () => irAParada(punto.selectedIndex);
 
 function pestana(id) {
   document.querySelectorAll('[role=tab]').forEach((t) => {
@@ -15,6 +93,10 @@ function pestana(id) {
 }
 
 function elegirModelo(m) {
+  cambiarModo(false);
+  ruta = rutas[m.id] || [];
+  punto.replaceChildren(...ruta.map(([titulo], indice) => new Option(titulo, indice)));
+  $('#recorrido').hidden = !ruta.length;
   document.querySelectorAll('.etapa').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === m.id)));
   $('#cargando').hidden = false;
   $('#porcentaje').textContent = '0%';
@@ -125,7 +207,7 @@ function mostrarVersion(v) {
 }
 
 async function iniciar() {
-  const datos = await (await fetch('web/proyecto.json', { cache: 'no-store' })).json();
+  const datos = await (await fetch('web/proyecto.json?v=3', { cache: 'no-store' })).json();
   document.title = datos.titulo + ' · Visor';
   $('#titulo').textContent = datos.titulo;
   $('#nota').textContent = datos.nota;
@@ -148,7 +230,7 @@ async function iniciar() {
 }
 
 document.querySelectorAll('[role=tab]').forEach((t) => (t.onclick = () => pestana(t.id.slice(4))));
-document.querySelectorAll('[data-vista]').forEach((b) => (b.onclick = () => { visor.cameraOrbit = b.dataset.vista; visor.jumpCameraToGoal?.(); }));
+document.querySelectorAll('[data-vista]').forEach((b) => (b.onclick = () => { if (interior) cambiarModo(false); visor.cameraOrbit = b.dataset.vista; visor.jumpCameraToGoal?.(); }));
 $('#b-girar').onclick = (e) => {
   visor.autoRotate = !visor.autoRotate;
   e.currentTarget.setAttribute('aria-pressed', String(visor.autoRotate));
@@ -162,7 +244,10 @@ visor.addEventListener('progress', (e) => {
   $('#porcentaje').textContent = p + '%';
   if (p >= 100) $('#cargando').hidden = true;
 });
-visor.addEventListener('load', () => ($('#cargando').hidden = true));
+visor.addEventListener('load', () => {
+  $('#cargando').hidden = true;
+  if (interior) irAParada(punto.selectedIndex);
+});
 visor.addEventListener('error', () => ($('#cargando').textContent = 'No se pudo cargar el modelo. Recarga la página.'));
 $('#f-cerrar').onclick = () => $('#foto-grande').close();
 $('#f-ant').onclick = () => abrirFoto(fotoActual - 1);

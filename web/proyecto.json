@@ -9,9 +9,21 @@
   "modelos": [
     {
       "id": "planta-baja",
-      "titulo": "Planta baja",
+      "titulo": "Primer nivel",
       "archivo": "web/modelos/planta-baja.glb",
       "portada": "web/modelos/planta-baja.webp"
+    },
+    {
+      "id": "segundo-nivel",
+      "titulo": "Segundo nivel",
+      "archivo": "web/modelos/segundo-nivel.glb",
+      "portada": "web/modelos/segundo-nivel.webp"
+    },
+    {
+      "id": "nivel-servicio",
+      "titulo": "Tercer nivel · Gradas y tinaco",
+      "archivo": "web/modelos/nivel-servicio.glb",
+      "portada": "web/modelos/nivel-servicio.webp"
     },
     {
       "id": "dos-plantas",

@@ -26,6 +26,7 @@ const rutas = {
   'segundo-nivel': segundaPlanta,
   'dos-plantas': [...plantaBaja, ...segundaPlanta],
   'nivel-servicio': servicio,
+  'tercer-nivel': [...plantaBaja, ...segundaPlanta, ...servicio],
   completo: [...plantaBaja, ...segundaPlanta, ...servicio],
 };
 const punto = $('#punto-interior');

@@ -2,7 +2,7 @@
 
 Casa de 10 × 10 m en dos plantas.
 
-En **Recorrer por dentro** se puede avanzar entre paradas del primer nivel, segundo nivel y área de servicio. La vista **Tercer nivel · Gradas y tinaco** muestra la caseta con la cubierta retirada para ver el acceso y la reserva de agua. **Casa completa** muestra la cubierta instalada.
+El visor tiene cuatro vistas, cada una suma la anterior: **Primera planta**, **Primera y segunda planta, sin techo**, **Tercer nivel · tinaco, sin techo** (sin lámina, remates ni cielo falso, para ver la caseta, el tinaco y la plataforma) y **Casa completa con techo**. En **Recorrer por dentro** se puede avanzar entre paradas de cada nivel.
 
 Página para ver el modelo 3D, los planos y las fotos: https://alex-riky.github.io/planos-roberto-isaias/
 

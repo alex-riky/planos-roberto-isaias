@@ -9,39 +9,27 @@
   "modelos": [
     {
       "id": "planta-baja",
-      "titulo": "Primer nivel",
+      "titulo": "Primera planta",
       "archivo": "web/modelos/planta-baja.glb",
       "portada": "web/modelos/planta-baja.webp"
     },
     {
-      "id": "segundo-nivel",
-      "titulo": "Segundo nivel",
-      "archivo": "web/modelos/segundo-nivel.glb",
-      "portada": "web/modelos/segundo-nivel.webp"
-    },
-    {
-      "id": "nivel-servicio",
-      "titulo": "Tercer nivel · Gradas y tinaco",
-      "archivo": "web/modelos/nivel-servicio.glb",
-      "portada": "web/modelos/nivel-servicio.webp"
-    },
-    {
       "id": "dos-plantas",
-      "titulo": "Dos plantas, sin techo",
+      "titulo": "Primera y segunda planta, sin techo",
       "archivo": "web/modelos/dos-plantas.glb",
       "portada": "web/modelos/dos-plantas.webp"
     },
     {
-      "id": "completo",
-      "titulo": "Casa completa",
-      "archivo": "web/modelos/completo.glb",
-      "portada": "web/modelos/completo.webp"
+      "id": "tercer-nivel",
+      "titulo": "Tercer nivel · tinaco, sin techo",
+      "archivo": "web/modelos/tercer-nivel.glb",
+      "portada": "web/modelos/tercer-nivel.webp"
     },
     {
-      "id": "instalaciones",
-      "titulo": "Instalación eléctrica",
-      "archivo": "web/modelos/instalaciones.glb",
-      "portada": "web/modelos/instalaciones.webp"
+      "id": "completo",
+      "titulo": "Casa completa con techo",
+      "archivo": "web/modelos/completo.glb",
+      "portada": "web/modelos/completo.webp"
     }
   ],
   "planos": [

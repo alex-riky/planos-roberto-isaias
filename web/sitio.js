@@ -105,6 +105,8 @@ function elegirModelo(m) {
   visor.poster = m.portada;
   visor.cameraOrbit = '-35deg 60deg auto';
   $('#descargar').href = m.archivo;
+  $('#nota-modelo').textContent = m.nota || '';
+  $('#nota-modelo').hidden = !m.nota;
 }
 
 function abrirFoto(i) {
@@ -167,6 +169,7 @@ function mostrarVersion(v) {
   const hayModelos = v.modelos.length > 0;
   document.querySelector('.visor').hidden = !hayModelos;
   $('.ayuda').hidden = !hayModelos;
+  if (!hayModelos) $('#nota-modelo').hidden = true;
   for (const m of v.modelos) {
     const b = document.createElement('button');
     b.className = 'etapa';

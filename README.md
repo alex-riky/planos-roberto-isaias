@@ -2,7 +2,9 @@
 
 Casa de 10 × 10 m en dos plantas.
 
-El visor tiene cuatro vistas, cada una suma la anterior: **Primera planta**, **Primera y segunda planta, sin techo**, **Tercer nivel · tinaco, sin techo** (sin lámina, remates ni cielo falso, para ver la caseta, el tinaco y la plataforma) y **Casa completa con techo**. En **Recorrer por dentro** se puede avanzar entre paradas de cada nivel.
+El visor tiene cuatro vistas, cada una suma la anterior: **Primera planta**, **Primera y segunda planta, sin techo**, **Tercer nivel · tinaco y vigas metálicas, sin techo** (sin lámina, remates ni cielo falso, para ver la caseta, el tinaco, la plataforma y la estructura metálica del techo) y **Casa completa con techo**. En **Recorrer por dentro** se puede avanzar entre paradas de cada nivel.
+
+La estructura metálica del techo del tercer nivel tiene **valores de referencia, sujetos a cálculo estructural**: tendales, limatesas y cumbrera en costanera doble tipo cajón 6" × 2", a no más de 1.50 m entre ejes, y costaneras C 4" × 2" a cada 0.90 m sobre la pendiente. Un ingeniero estructural debe confirmar perfiles, calibres, separaciones y apoyos antes de construir.
 
 Página para ver el modelo 3D, los planos y las fotos: https://alex-riky.github.io/planos-roberto-isaias/
 

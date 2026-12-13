@@ -25,7 +25,7 @@ main{padding:4px clamp(16px,4vw,40px) 24px}
 .etapa{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--linea);background:var(--blanco);border-radius:var(--radio);padding:6px 10px 6px 6px;font-weight:600;font-size:.95rem}
 .etapa img{width:64px;height:46px;object-fit:cover;border-radius:8px;background:#e9e5dc}
 .etapa[aria-pressed=true]{border-color:var(--acento);box-shadow:0 0 0 3px #1f6f6b22}
-.visor{position:relative;background:linear-gradient(#fbfaf7,#ebe6dc);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden}
+.visor{position:relative;background:linear-gradient(#8f969c,#6b737a);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden}
 .visor:fullscreen{border-radius:0}
 model-viewer{width:100%;height:min(68vh,640px);min-height:340px;--poster-color:transparent}
 .visor:fullscreen model-viewer{height:100vh}
